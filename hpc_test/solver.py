@@ -40,6 +40,8 @@ class Solver(object):
 
     def save_model(self):
         # if you want to save the model
+        if not os.path.exists(self.args.checkpoint_path):
+            os.makedirs(self.args.checkpoint_path)
         check_path = os.path.join(self.args.checkpoint_path, self.model_name)
         torch.save(self.net.state_dict(), check_path)
         print("Model saved!")
