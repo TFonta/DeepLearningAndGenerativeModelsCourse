@@ -22,8 +22,8 @@ def get_args():
     parser.add_argument('--use_norm', action='store_true', help='use normalization layers in model')
     parser.add_argument('--feat', type=int, default=16, help='number of features in model')
 
-    parser.add_argument('--dataset_path', type=str, default='./data', help='path were to save/get the dataset')
-    parser.add_argument('--checkpoint_path', type=str, default='./', help='path were to save the trained model')
+    parser.add_argument('--dataset_path', type=str, default='data', help='path were to save/get the dataset')
+    parser.add_argument('--checkpoint_path', type=str, default='checkpoint', help='path were to save the trained model')
 
     parser.add_argument('--resume_train', action='store_true', help='load the model from checkpoint before training')
 
