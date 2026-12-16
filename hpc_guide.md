@@ -79,11 +79,18 @@ seff <jobID>
 
 ### Create conda env in hpc
 If needed you can also create a custom conda environment in HPC.
-In order to do it, after loggin in in HPC, you will need to enter a node with gpus (in order to install gpu-enabled libraries):
+In order to do it, from the login node, check the available partitions and compute nodes:
 ```
-ssh wn44
+sinfo
 ```
-
+Look for GPU nodes in the idle or mix state. To inspect the hardware and available resources of a specific node, run:
+```
+scontrol show node wn42
+```
+Request an interactive session with one GPU:
+```
+srun --partition=gpu --qos=gpu --nodelist=wn42 --gres=gpu:p100:1 --pty bash -i
+```
 Then, you need to load miconda with the following commands:
 ```
 module load miniconda3
@@ -91,7 +98,11 @@ source "$CONDA_PREFIX/etc/profile.d/conda.sh"
 ```
 And then you can just create your environment as usual:
 ```
-conda create -n myenv python=3.9
+conda create -n myenv python=3.11
+```
+Activate it:
+```
+conda activate myenv
 ```
 and install the need packages using pip.
 (remember to update pip before installing packages using `pip install --upgrade pip`)
